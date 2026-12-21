@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell — an escape room</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Ninth Bell escape room">
+  <header id="hud">
+    <div id="title-block">
+      <h1>THE NINTH BELL</h1>
+      <p id="subtitle">the keeper's room · one door · three locks</p>
+    </div>
+    <div id="objective" role="status">Find a way out before the tide bell.</div>
+    <div id="hud-right">
+      <div id="timer" aria-label="elapsed time">00:00</div>
+      <button id="hint-button" type="button" disabled>Hint</button>
+      <button id="restart-button" type="button">Restart</button>
+    </div>
+  </header>
+
+  <section id="room-wrap">
+    <div id="room" aria-label="A single locked room. Click objects to inspect them."></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <aside id="inspect-panel" hidden>
+      <button id="inspect-close" type="button" aria-label="Close inspection">×</button>
+      <h2 id="inspect-title"></h2>
+      <div id="inspect-art"></div>
+      <p id="inspect-body"></p>
+    </aside>
+    <div id="modal-backdrop" hidden>
+      <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close" type="button" aria-label="Close">×</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-subtitle"></p>
+        <div id="modal-body"></div>
+        <p id="modal-feedback" role="status"></p>
+      </section>
+    </div>
+    <div id="win-panel" hidden>
+      <p id="win-kicker">THE DOOR GIVES</p>
+      <h2>You are out<br>before the ninth bell.</h2>
+      <p id="win-stats"></p>
+      <button id="win-again" type="button">Play again</button>
+    </div>
+    <div id="intro-panel">
+      <p id="intro-kicker">A ONE-ROOM ESCAPE</p>
+      <h2>The keeper locked<br>the storm in with you.</h2>
+      <p>Click to inspect. Select an item, then click where it belongs.
+         Every lock answers to something already in the room.</p>
+      <button id="intro-start" type="button">Begin — the tide is rising</button>
+      <p id="intro-note">Mouse or keyboard · Tab moves · Enter inspects · H hints when stuck</p>
+    </div>
+  </section>
+
+  <footer id="inventory-bar">
+    <span id="inventory-label">INVENTORY</span>
+    <div id="inventory" aria-label="Inventory of found items"></div>
+    <span id="selected-label">nothing selected</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
